@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>രാത്രി തുണ | 24/7 Late-Night Mechanic &amp; Workshop Assistance</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Malayalam & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #090e1c;
+      --bg-card: #121a30;
+      --bg-elevated: #182340;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Noto Sans Malayalam', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 85% 0%, #17254a 0%, #090e1c 48%, #070b16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    /* Hide scrollbar for horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .glass-nav {
+      background: rgba(12, 19, 38, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .workshop-card {
+      background: linear-gradient(180deg, #141e38 0%, #10172c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .workshop-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .nearest-highlight {
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 25px -6px rgba(16, 185, 129, 0.25);
+    }
+
+    .input-field {
+      background: #0a1020;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f8fafc;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    .live-pulse {
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+  </style>
+</head>
+<body class="pb-20 antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Top Sticky Header -->
+  <header class="glass-nav sticky top-0 z-40 px-4 py-3.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-600/10 border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-lg shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-amber-400">രാത്രി തുണ</h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">24/7 Live</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400">Late-Night Mechanic &amp; Workshop Assistance</p>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button id="gpsLocateBtn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md transition active:scale-95 inline-flex items-center gap-1.5">
+          <span>📍</span>
+          <span id="gpsBtnLabel">എന്റെ ലൊക്കേഷൻ എടുക്കുക</span>
+        </button>
+        <button id="adminToggleBtn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition active:scale-95">
+          Admin (PIN)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Visual Hero Banner (Never Blank) -->
+    <section class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#121a30] shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Emergency Copy & Service Thumbnails -->
+        <div class="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4 bg-gradient-to-br from-[#182340] via-[#121a30] to-[#0a1020]">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              <span>🚨</span>
+              <span>24 മണിക്കൂർ എമർജൻസി റോഡ്‌സൈഡ് അസിസ്റ്റൻസ്</span>
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+              രാത്രിയിൽ വണ്ടി നിന്നുപോയോ? <span class="text-amber-400">പേടിക്കേണ്ട, അടുത്തുള്ള സഹായം ഇതാ!</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              നിങ്ങളുടെ GPS ലൊക്കേഷൻ അനുസരിച്ച് ഏറ്റവും അടുത്തുള്ള മെക്കാനിക്കിനെ ആദ്യം കാണാം. ഒറ്റ ക്ലിക്കിൽ വിളിക്കാനും WhatsApp-ൽ ലൊക്കേഷൻ അയക്കാനും Google Maps വഴി എത്താനും സാധിക്കും.
+            </p>
+          </div>
+
+          <!-- 3 Visual Service Cards -->
+          <div class="grid grid-cols-3 gap-2.5 pt-1">
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#090e1c] group">
+              <div class="h-16 sm:h-20 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=500&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 240%22><rect width=%22400%22 height=%22240%22 fill=%22%23121a30%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f59e0b%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22bold%22>Engine &amp; Repair</text></svg>';"
+                  alt="Engine and Mechanical Repair"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+              </div>
+              <p class="text-[11px] font-bold text-center py-1.5 text-slate-200">🔧 എഞ്ചിൻ &amp; റിപ്പയർ</p>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#090e1c] group">
+              <div class="h-16 sm:h-20 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 240%22><rect width=%22400%22 height=%22240%22 fill=%22%23121a30%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2310b981%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22bold%22>Tyre &amp; Puncture</text></svg>';"
+                  alt="Puncture and Tyre Assistance"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+              </div>
+              <p class="text-[11px] font-bold text-center py-1.5 text-slate-200">🛞 പഞ്ചർ &amp; ടയർ</p>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#090e1c] group">
+              <div class="h-16 sm:h-20 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=500&q=80"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 240%22><rect width=%22400%22 height=%22240%22 fill=%22%23121a30%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22bold%22>Towing &amp; Battery</text></svg>';"
+                  alt="Towing and Battery Jumpstart"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+              </div>
+              <p class="text-[11px] font-bold text-center py-1.5 text-slate-200">🚛 ടോവിംഗ് &amp; ബാറ്ററി</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Night Roadside Photo -->
+        <div class="lg:col-span-5 relative min-h-[195px] sm:min-h-[230px] bg-[#090e1c]">
+          <img
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect width=%22600%22 height=%22400%22 fill=%22%23090e1c%22/><text x=%2250%25%22 y=%2248%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f59e0b%22 font-family=%22sans-serif%22 font-size=%2232%22 font-weight=%22bold%22>Rathri Thuna 24/7</text><text x=%2250%25%22 y=%2260%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22>Kerala Night Assistance</text></svg>';"
+            alt="Rathri Thuna Night Vehicle Assistance"
+            class="w-full h-full object-cover opacity-85"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090e1c] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#121a30] lg:via-transparent lg:to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/15 px-3.5 py-2.5">
+            <div class="text-xs">
+              <p class="font-bold text-amber-400">ഹൈവേ &amp; ലോക്കൽ സപ്പോർട്ട്</p>
+              <p class="text-[11px] text-slate-300">ബൈക്ക് • കാർ • ഓട്ടോ • ഹെവി വാഹനങ്ങൾ</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/30 shrink-0">
+              All Kerala
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active GPS Nearest-First Status Bar -->
+    <div id="gpsStatusBar" class="hidden rounded-2xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shadow-lg">
+      <div class="flex items-center gap-2 text-emerald-200">
+        <span class="text-base">📍</span>
+        <span id="gpsCoordsText" class="font-semibold">നിങ്ങളുടെ GPS ലൊക്കേഷൻ കണ്ടെത്തി — അടുത്തുള്ള വർക്ക്‌ഷോപ്പുകൾ ആദ്യം കാണിക്കുന്നു</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="sortByDistanceBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs transition">
+          അടുത്തുള്ളവർ ആദ്യം ✓
+        </button>
+        <button id="clearGpsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs transition" title="Reset GPS">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- 45-Day Free Trial & Google Pay Banner -->
+    <div class="rounded-2xl bg-[#121a30] border border-white/10 border-l-4 border-l-emerald-400 p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p class="text-xs sm:text-sm leading-relaxed text-slate-200">
+        <strong class="text-amber-400 font-bold">ആദ്യ 45 ദിവസം സൗജന്യ ട്രയൽ!</strong>
+        തുടരുന്നതിന് <strong class="text-amber-400 font-bold">₹380 / മാസം</strong> — Google Pay:
+        <span class="inline-flex items-center font-mono font-bold text-emerald-300 bg-emerald-950/70 px-2.5 py-0.5 rounded-lg border border-emerald-500/30">
+          +91 73562 50424
+        </span>
+      </p>
+      <button id="copyGpayBtn" type="button" class="self-start sm:self-center shrink-0 text-xs font-bold px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition active:scale-95">
+        Copy GPay No.
+      </button>
+    </div>
+
+    <!-- Admin Control Panel (Hidden until PIN 2233 is unlocked) -->
+    <section id="adminPanel" class="hidden rounded-2xl bg-gradient-to-br from-[#1a2647] to-[#121a30] border border-amber-400/50 p-5 shadow-2xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-amber-400">അഡ്മിൻ പാനൽ (Admin PIN: 2233)</h2>
+          <p class="text-xs text-slate-300">പുതിയ മെക്കാനിക്കിനെ ചേർക്കുക • സ്ഥലം/GPS തിരുത്തുക • വർക്ക് കൗണ്ട് &amp; റിമൂവ് (എല്ലാവർക്കും ഉടൻ മാറും)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="seedSampleFirestoreBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition">
+            + Add Sample Data to Firestore
+          </button>
+          <button id="lockAdminBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/10 hover:bg-white/15 text-slate-100 transition">
+            Lock Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Mechanic Form -->
+      <form id="addMechanicForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <input type="text" id="mechName" placeholder="മെക്കാനിക്ക് / വർക്ക്‌ഷോപ്പ് പേര് *" class="input-field px-3.5 py-3 rounded-xl text-sm" required />
+          <input type="tel" id="mechPhone" placeholder="ഫോൺ നമ്പർ (ഉദാ: 9876543210) *" class="input-field px-3.5 py-3 rounded-xl text-sm" required />
+          <select id="mechDistrict" class="input-field px-3.5 py-3 rounded-xl text-sm" required>
+            <option value="">ജില്ല തിരഞ്ഞെടുക്കുക *</option>
+            <option value="Ernakulam">Ernakulam (എറണാകുളം)</option>
+            <option value="Kottayam">Kottayam (കോട്ടയം)</option>
+            <option value="Thrissur">Thrissur (തൃശ്ശൂർ)</option>
+            <option value="Kozhikode">Kozhikode (കോഴിക്കോട്)</option>
+            <option value="Thiruvananthapuram">Thiruvananthapuram (തിരുവനന്തപുരം)</option>
+            <option value="Kollam">Kollam (കൊല്ലം)</option>
+            <option value="Alappuzha">Alappuzha (ആലപ്പുഴ)</option>
+            <option value="Pathanamthitta">Pathanamthitta (പത്തനംതിട്ട)</option>
+            <option value="Idukki">Idukki (ഇടുക്കി)</option>
+            <option value="Palakkad">Palakkad (പാലക്കാട്)</option>
+            <option value="Malappuram">Malappuram (മലപ്പുറം)</option>
+            <option value="Wayanad">Wayanad (വയനാട്)</option>
+            <option value="Kannur">Kannur (കണ്ണൂർ)</option>
+            <option value="Kasaragod">Kasaragod (കാസർഗോഡ്)</option>
+          </select>
+          <input type="text" id="mechPlace" placeholder="സ്ഥലം / ഹൈവേ (ഉദാ: Edappally / NH 66) *" class="input-field px-3.5 py-3 rounded-xl text-sm" required />
+          <input type="text" id="mechService" placeholder="സർവീസ് (ഉദാ: Puncture, Battery, Towing, Car, Bike) *" class="input-field px-3.5 py-3 rounded-xl text-sm sm:col-span-2" required />
+        </div>
+
+        <!-- Easy GPS Location Options for Admin -->
+        <div class="rounded-xl bg-[#0a1020] border border-white/10 p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-emerald-300">📍 വർക്ക്‌ഷോപ്പ് GPS ലൊക്കേഷൻ (Nearest First-ന് ആവശ്യമാണ്)</span>
+            <button type="button" id="addCaptureGpsBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition">
+              📍 ഇപ്പോഴത്തെ GPS എടുക്കുക
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="mechMapUrl" placeholder="Google Maps ലിങ്ക് ഇവിടെ പേസ്റ്റ് ചെയ്യുക (Auto Lat/Lng)" class="input-field px-3 py-2.5 rounded-xl text-xs" />
+            <input type="number" step="any" id="mechLat" placeholder="Latitude (ഉദാ: 10.0261)" class="input-field px-3 py-2.5 rounded-xl text-xs" />
+            <input type="number" step="any" id="mechLng" placeholder="Longitude (ഉദാ: 76.3125)" class="input-field px-3 py-2.5 rounded-xl text-xs" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+            <input type="checkbox" id="showExpiredToggle" checked class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+            <span>45 ദിവസം കഴിഞ്ഞവ (Expired) കൂടി കാണിക്കുക</span>
+          </label>
+          <button type="submit" class="px-5 py-3 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-lg active:scale-95">
+            + ലിസ്റ്റിൽ ചേർക്കുക (45 ദിവസം ഫ്രീ)
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search Input Bar -->
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <div class="relative flex-1">
+        <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="സ്ഥലം, ജില്ല, പേര്, സർവീസ് അല്ലെങ്കിൽ ഫോൺ നമ്പർ സെർച്ച് ചെയ്യുക..."
+          class="input-field w-full pl-11 pr-4 py-3.5 rounded-xl text-sm sm:text-base"
+        />
+      </div>
+      <button id="clearSearchBtn" type="button" class="px-5 py-3 rounded-xl text-sm font-semibold border border-white/15 bg-[#121a30] hover:bg-white/10 text-slate-200 transition shrink-0">
+        Clear
+      </button>
+    </div>
+
+    <!-- District Filter Pills -->
+    <div id="districtChips" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <button type="button" data-district="" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-slate-950 transition shrink-0">എല്ലാ ജില്ലയും (All)</button>
+      <button type="button" data-district="Ernakulam" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Ernakulam</button>
+      <button type="button" data-district="Kottayam" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Kottayam</button>
+      <button type="button" data-district="Thrissur" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Thrissur</button>
+      <button type="button" data-district="Kozhikode" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Kozhikode</button>
+      <button type="button" data-district="Thiruvananthapuram" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Thiruvananthapuram</button>
+      <button type="button" data-district="Kollam" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Kollam</button>
+      <button type="button" data-district="Alappuzha" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Alappuzha</button>
+      <button type="button" data-district="Palakkad" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Palakkad</button>
+      <button type="button" data-district="Malappuram" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Malappuram</button>
+      <button type="button" data-district="Kannur" class="chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">Kannur</button>
+    </div>
+
+    <!-- Service Category Filter Pills -->
+    <div id="serviceChips" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <button type="button" data-service="" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950 transition shrink-0">എല്ലാ സർവീസും</button>
+      <button type="button" data-service="puncture" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">🛞 പഞ്ചർ / ടയർ</button>
+      <button type="button" data-service="battery" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">🔋 ബാറ്ററി</button>
+      <button type="button" data-service="towing" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">🚛 ടോവിംഗ്</button>
+      <button type="button" data-service="engine" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">🔧 എഞ്ചിൻ / മെക്കാനിക്ക്</button>
+      <button type="button" data-service="electrical" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">⚡ ഇലക്ട്രിക്കൽ</button>
+      <button type="button" data-service="bike" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">🏍️ ബൈക്ക്</button>
+      <button type="button" data-service="car" class="srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0">🚗 കാർ / ഹെവി</button>
+    </div>
+
+    <!-- Live Sync Status & Result Counter -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-400 px-1">
+      <div class="flex items-center gap-2">
+        <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-pulse inline-block"></span>
+        <span id="syncStatus" class="text-slate-300 font-medium">Firestore-ലേക്ക് കണക്ട് ചെയ്യുന്നു...</span>
+      </div>
+      <span id="countLabel" class="font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25">0 ലിസ്റ്റിംഗുകൾ</span>
+    </div>
+
+    <!-- Workshops & Mechanics Directory Grid -->
+    <div id="mechanicsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+  </main>
+
+  <!-- Custom Admin PIN Modal -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#16213e] border border-amber-400/40 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-amber-400">അഡ്മിൻ ലോഗിൻ (Admin PIN)</h3>
+        <button id="closePinModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-300">മെക്കാനിക്കുകളെ ചേർക്കാനും തിരുത്താനും ഒഴിവാക്കാനും അഡ്മിൻ PIN നൽകുക.</p>
+      <form id="pinForm" class="space-y-3">
+        <input
+          type="password"
+          id="pinInputField"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="PIN നൽകുക"
+          class="input-field w-full px-4 py-3 rounded-xl text-center text-lg tracking-widest font-bold"
+          required
+        />
+        <button type="submit" class="w-full py-3 px-4 rounded-xl text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-md">
+          Unlock Admin Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#16213e] border border-red-500/40 p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-extrabold text-red-400">ലിസ്റ്റിംഗ് ഒഴിവാക്കണോ?</h3>
+      <p class="text-sm text-slate-200 leading-relaxed">
+        ഈ നമ്പർ Firestore ഡാറ്റാബേസിൽ നിന്നും എല്ലാവരുടെയും ഫോണിൽ നിന്നും സ്ഥിരമായി ഒഴിവാക്കണോ?
+      </p>
+      <div class="flex gap-3 pt-1">
+        <button id="cancelConfirmBtn" type="button" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-slate-200 transition">
+          വേണ്ട (Cancel)
+        </button>
+        <button id="proceedConfirmBtn" type="button" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-red-500 hover:bg-red-600 text-white transition">
+          ഒഴിവാക്കുക (Remove)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Edit Listing Modal -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-2xl bg-[#16213e] border border-amber-400/40 p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-amber-400">വിവരങ്ങൾ &amp; ലൊക്കേഷൻ തിരുത്തുക</h3>
+          <p class="text-xs text-slate-300">പേര്, നമ്പർ, സ്ഥലം, സർവീസ് അല്ലെങ്കിൽ GPS കോർഡിനേറ്റുകൾ മാറ്റാം</p>
+        </div>
+        <button id="closeEditModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg">✕</button>
+      </div>
+
+      <form id="editMechanicForm" class="space-y-3">
+        <input type="hidden" id="editDocId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">പേര് *</label>
+            <input type="text" id="editName" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">ഫോൺ നമ്പർ *</label>
+            <input type="tel" id="editPhone" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">ജില്ല *</label>
+            <input type="text" id="editDistrict" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">സ്ഥലം / ഹൈവേ *</label>
+            <input type="text" id="editPlace" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">സർവീസ് *</label>
+          <input type="text" id="editService" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" required />
+        </div>
+
+        <div class="rounded-xl bg-[#0a1020] border border-white/10 p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-emerald-300">GPS Coordinates</span>
+            <button type="button" id="editCaptureGpsBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 transition">
+              📍 ഇപ്പോഴത്തെ GPS എടുക്കുക
+            </button>
+          </div>
+          <input type="text" id="editMapUrl" placeholder="Google Maps ലിങ്ക് പേസ്റ്റ് ചെയ്താൽ Lat/Lng താനെ വരും" class="input-field w-full px-3 py-2 rounded-lg text-xs" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input type="number" step="any" id="editLat" placeholder="Latitude" class="input-field px-3 py-2 rounded-lg text-xs" />
+            <input type="number" step="any" id="editLng" placeholder="Longitude" class="input-field px-3 py-2 rounded-lg text-xs" />
+          </div>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" id="cancelEditBtn" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-slate-200 transition">
+            റദ്ദാക്കുക
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+            മാറ്റങ്ങൾ സേവ് ചെയ്യുക
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-950/95 text-white border border-amber-400/40 shadow-2xl text-xs sm:text-sm font-semibold text-center max-w-[92vw]"></div>
+
+  <!-- Firebase v11.6.0 Modular JS SDK & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      updateDoc,
+      doc,
+      onSnapshot,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    // Exact Firebase Configuration for rathri-thuna
+    const firebaseConfig = {
+      apiKey: "AIzaSyCe8tPnpuF2uTSpuaCH3VH_8xBnNhiFE5c",
+      authDomain: "rathri-thuna.firebaseapp.com",
+      projectId: "rathri-thuna",
+      storageBucket: "rathri-thuna.firebasestorage.app",
+      messagingSenderId: "255243061601",
+      appId: "1:255243061601:web:65ebfdae5a2a56a3cqf870"
+    };
+
+    const ADMIN_PIN = "2233";
+    const TRIAL_DAYS = 45;
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    // Demo fallback items shown ONLY when Firestore collection has 0 documents
+    const DEMO_FALLBACK_MECHANICS = [
+      {
+        id: "demo-1",
+        isDemo: true,
+        name: "ഹൈവേ റിക്കവറി & ബാറ്ററി ജമ്പ് സ്റ്റാർട്ട് (Demo)",
+        phone: "9446088192",
+        district: "Ernakulam",
+        place: "Edappally Bypass / NH 66",
+        service: "Battery Jumpstart, Towing, Car & Bike Breakdown",
+        lat: 10.0261,
+        lng: 76.3125,
+        workCount: 54,
+        createdAtMs: Date.now() - (8 * MS_PER_DAY),
+        forceActive: false
+      },
+      {
+        id: "demo-2",
+        isDemo: true,
+        name: "ശ്രീധരൻ നൈറ്റ് പഞ്ചർ & ടയർ വർക്ക്സ് (Demo)",
+        phone: "9847122340",
+        district: "Kottayam",
+        place: "Pampady / KK Road",
+        service: "24/7 Puncture, Tyre Change, Bike & Car Repair",
+        lat: 9.5468,
+        lng: 76.6476,
+        workCount: 28,
+        createdAtMs: Date.now() - (5 * MS_PER_DAY),
+        forceActive: false
+      },
+      {
+        id: "demo-3",
+        isDemo: true,
+        name: "മണ്ണുത്തി 24x7 ഓട്ടോ ഇലക്ട്രിക്കൽ & മെക്കാനിക്ക് (Demo)",
+        phone: "9745233910",
+        district: "Thrissur",
+        place: "Mannuthy / NH 544",
+        service: "Engine Breakdown, Electrical, Heavy & Light Vehicles",
+        lat: 10.5349,
+        lng: 76.2673,
+        workCount: 41,
+        createdAtMs: Date.now() - (19 * MS_PER_DAY),
+        forceActive: false
+      },
+      {
+        id: "demo-4",
+        isDemo: true,
+        name: "ചുരം നൈറ്റ് അസിസ്റ്റൻസ് & ടോവിംഗ് (Demo)",
+        phone: "9633840115",
+        district: "Kozhikode",
+        place: "Thamarassery / Adivaram",
+        service: "Ghat Road Breakdown, Crane Towing, Puncture",
+        lat: 11.4547,
+        lng: 75.9324,
+        workCount: 19,
+        createdAtMs: Date.now() - (12 * MS_PER_DAY),
+        forceActive: false
+      }
+    ];
+
+    // Initialize Firebase & Firestore
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const mechanicsCol = collection(db, "mechanics");
+
+    // Application State
+    let firestoreMechanics = [];
+    let isFirestoreLoaded = false;
+    let isAdmin = false;
+    let pendingDeleteId = null;
+    let activeDistrictFilter = "";
+    let activeServiceFilter = "";
+    let userGps = null; // { lat, lng, placeName }
+    let sortNearest = true;
+
+    // DOM References
+    const gpsLocateBtn = document.getElementById("gpsLocateBtn");
+    const gpsBtnLabel = document.getElementById("gpsBtnLabel");
+    const gpsStatusBar = document.getElementById("gpsStatusBar");
+    const gpsCoordsText = document.getElementById("gpsCoordsText");
+    const sortByDistanceBtn = document.getElementById("sortByDistanceBtn");
+    const clearGpsBtn = document.getElementById("clearGpsBtn");
+
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
+    const adminPanel = document.getElementById("adminPanel");
+    const lockAdminBtn = document.getElementById("lockAdminBtn");
+    const seedSampleFirestoreBtn = document.getElementById("seedSampleFirestoreBtn");
+    const addMechanicForm = document.getElementById("addMechanicForm");
+    const addCaptureGpsBtn = document.getElementById("addCaptureGpsBtn");
+    const mechMapUrl = document.getElementById("mechMapUrl");
+    const showExpiredToggle = document.getElementById("showExpiredToggle");
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const mechanicsListEl = document.getElementById("mechanicsList");
+    const syncStatusEl = document.getElementById("syncStatus");
+    const syncDotEl = document.getElementById("syncDot");
+    const countLabelEl = document.getElementById("countLabel");
+    const copyGpayBtn = document.getElementById("copyGpayBtn");
+    const toastEl = document.getElementById("toast");
+
+    // Modals
+    const pinModal = document.getElementById("pinModal");
+    const pinForm = document.getElementById("pinForm");
+    const pinInputField = document.getElementById("pinInputField");
+    const closePinModalBtn = document.getElementById("closePinModalBtn");
+
+    const confirmModal = document.getElementById("confirmModal");
+    const cancelConfirmBtn = document.getElementById("cancelConfirmBtn");
+    const proceedConfirmBtn = document.getElementById("proceedConfirmBtn");
+
+    const editModal = document.getElementById("editModal");
+    const editMechanicForm = document.getElementById("editMechanicForm");
+    const closeEditModalBtn = document.getElementById("closeEditModalBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const editCaptureGpsBtn = document.getElementById("editCaptureGpsBtn");
+    const editMapUrl = document.getElementById("editMapUrl");
+
+    // Utility: Toast Banner
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 3000);
+    }
+
+    // Utility: Format Indian phone numbers cleanly for tel: and wa.me
+    function formatPhoneNumbers(rawPhone = "") {
+      const digitsOnly = String(rawPhone).replace(/\D/g, "");
+      let tenDigit = digitsOnly;
+      if (digitsOnly.length === 12 && digitsOnly.startsWith("91")) {
+        tenDigit = digitsOnly.slice(2);
+      } else if (digitsOnly.length === 11 && digitsOnly.startsWith("0")) {
+        tenDigit = digitsOnly.slice(1);
+      }
+
+      const telHref = tenDigit.length === 10 ? `+91${tenDigit}` : (String(rawPhone).trim().startsWith("+") ? String(rawPhone).trim() : `+${digitsOnly}`);
+      const waDigits = tenDigit.length === 10 ? `91${tenDigit}` : digitsOnly;
+      const displayPhone = tenDigit.length === 10 ? `+91 ${tenDigit.slice(0, 5)} ${tenDigit.slice(5)}` : String(rawPhone).trim();
+
+      return { telHref, waDigits, displayPhone };
+    }
+
+    // Utility: Parse latitude & longitude from any Google Maps URL
+    function extractCoordsFromGoogleMapsUrl(urlStr = "") {
+      const text = String(urlStr).trim();
+      if (!text) return null;
+
+      // Pattern 1: @lat,lng (e.g. https://www.google.com/maps/@10.0261,76.3125,15z)
+      const atMatch = text.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+      if (atMatch) {
+        return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
+      }
+
+      // Pattern 2: ?q=lat,lng or destination=lat,lng or ll=lat,lng
+      const qMatch = text.match(/[?&](?:q|query|destination|ll)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i);
+      if (qMatch) {
+        return { lat: parseFloat(qMatch[1]), lng: parseFloat(qMatch[2]) };
+      }
+
+      // Pattern 3: !3dLAT!4dLNG (Google Maps place embed/data URLs)
+      const dataMatch = text.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      if (dataMatch) {
+        return { lat: parseFloat(dataMatch[1]), lng: parseFloat(dataMatch[2]) };
+      }
+
+      // Pattern 4: Plain "lat, lng" pasted directly
+      const plainMatch = text.match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
+      if (plainMatch) {
+        return { lat: parseFloat(plainMatch[1]), lng: parseFloat(plainMatch[2]) };
+      }
+
+      return null;
+    }
+
+    // Auto-extract coordinates when Admin pastes a Google Maps URL
+    mechMapUrl.addEventListener("input", () => {
+      const coords = extractCoordsFromGoogleMapsUrl(mechMapUrl.value);
+      if (coords) {
+        document.getElementById("mechLat").value = coords.lat;
+        document.getElementById("mechLng").value = coords.lng;
+        showToast(`Maps ലിങ്കിൽ നിന്നും GPS എടുത്തു: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
+      }
+    });
+
+    editMapUrl.addEventListener("input", () => {
+      const coords = extractCoordsFromGoogleMapsUrl(editMapUrl.value);
+      if (coords) {
+        document.getElementById("editLat").value = coords.lat;
+        document.getElementById("editLng").value = coords.lng;
+        showToast(`Maps ലിങ്കിൽ നിന്നും GPS അപ്‌ഡേറ്റ് ചെയ്തു: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
+      }
+    });
+
+    // Utility: Trial Days Calculation
+    function getDaysRemaining(createdAtMs) {
+      if (!createdAtMs) return TRIAL_DAYS;
+      const elapsedDays = (Date.now() - createdAtMs) / MS_PER_DAY;
+      return Math.ceil(TRIAL_DAYS - elapsedDays);
+    }
+
+    function isExpired(item) {
+      if (item.forceActive) return false;
+      return getDaysRemaining(item.createdAtMs) <= 0;
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Utility: Exact Haversine Distance in km
+    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+      if (
+        typeof lat1 !== "number" || typeof lon1 !== "number" ||
+        typeof lat2 !== "number" || typeof lon2 !== "number" ||
+        Number.isNaN(lat1) || Number.isNaN(lon1) ||
+        Number.isNaN(lat2) || Number.isNaN(lon2)
+      ) {
+        return null;
+      }
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Number((R * c).toFixed(1));
+    }
+
+    // Browser Geolocation Helper
+    function getCurrentPositionAsync() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          reject(new Error("GPS not supported"));
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          (err) => reject(err),
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+        );
+      });
+    }
+
+    // Optional Reverse Geocoding for readable location banner
+    async function reverseGeocodePlace(lat, lng) {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        const addr = data.address || {};
+        return addr.suburb || addr.village || addr.town || addr.city || addr.county || null;
+      } catch {
+        return null;
+      }
+    }
+
+    // Locate Customer GPS (used both automatically on load and on button click)
+    async function detectCustomerGps(isAutoOnLoad = false) {
+      if (!isAutoOnLoad) {
+        gpsBtnLabel.textContent = "ലൊക്കേഷൻ കണ്ടെത്തുന്നു...";
+      }
+      try {
+        const coords = await getCurrentPositionAsync();
+        const placeName = await reverseGeocodePlace(coords.lat, coords.lng);
+        userGps = {
+          lat: coords.lat,
+          lng: coords.lng,
+          placeName: placeName || `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`
+        };
+        sortNearest = true;
+        gpsStatusBar.classList.remove("hidden");
+        gpsCoordsText.textContent = `നിങ്ങളുടെ ലൊക്കേഷൻ: ${userGps.placeName} — ഏറ്റവും അടുത്തുള്ള വർക്ക്‌ഷോപ്പ് ആദ്യം കാണിക്കുന്നു`;
+        gpsBtnLabel.textContent = "GPS സജീവം ✓";
+        sortByDistanceBtn.textContent = "അടുത്തുള്ളവർ ആദ്യം ✓";
+        if (!isAutoOnLoad) {
+          showToast("GPS ലൊക്കേഷൻ ലഭിച്ചു — ഏറ്റവും അടുത്തുള്ള നമ്പർ ആദ്യം കാണിക്കുന്നു!");
+        }
+        renderList();
+      } catch {
+        gpsBtnLabel.textContent = "എന്റെ ലൊക്കേഷൻ എടുക്കുക";
+        if (!isAutoOnLoad) {
+          showToast("ഫോണിലെ Location (GPS) ഓൺ ചെയ്ത് അനുമതി നൽകുക.");
+        }
+      }
+    }
+
+    gpsLocateBtn.addEventListener("click", () => detectCustomerGps(false));
+
+    sortByDistanceBtn.addEventListener("click", () => {
+      sortNearest = !sortNearest;
+      sortByDistanceBtn.textContent = sortNearest ? "അടുത്തുള്ളവർ ആദ്യം ✓" : "ദൂരം പ്രകാരം അടുക്കുക";
+      renderList();
+    });
+
+    clearGpsBtn.addEventListener("click", () => {
+      userGps = null;
+      sortNearest = false;
+      gpsStatusBar.classList.add("hidden");
+      gpsBtnLabel.textContent = "എന്റെ ലൊക്കേഷൻ എടുക്കുക";
+      renderList();
+    });
+
+    // Capture GPS in Add Form
+    addCaptureGpsBtn.addEventListener("click", async () => {
+      showToast("ഇപ്പോഴത്തെ GPS എടുക്കുന്നു...");
+      try {
+        const coords = await getCurrentPositionAsync();
+        document.getElementById("mechLat").value = coords.lat.toFixed(6);
+        document.getElementById("mechLng").value = coords.lng.toFixed(6);
+        const placeEl = document.getElementById("mechPlace");
+        if (!placeEl.value.trim()) {
+          const placeName = await reverseGeocodePlace(coords.lat, coords.lng);
+          if (placeName) placeEl.value = placeName;
+        }
+        showToast("GPS കോർഡിനേറ്റുകൾ ചേർത്തു!");
+      } catch {
+        showToast("GPS എടുക്കാൻ കഴിഞ്ഞില്ല — Location അനുമതി പരിശോധിക്കുക.");
+      }
+    });
+
+    // Capture GPS in Edit Modal
+    editCaptureGpsBtn.addEventListener("click", async () => {
+      showToast("ഇപ്പോഴത്തെ GPS എടുക്കുന്നു...");
+      try {
+        const coords = await getCurrentPositionAsync();
+        document.getElementById("editLat").value = coords.lat.toFixed(6);
+        document.getElementById("editLng").value = coords.lng.toFixed(6);
+        showToast("പുതിയ GPS കോർഡിനേറ്റുകൾ ചേർത്തു!");
+      } catch {
+        showToast("GPS എടുക്കാൻ കഴിഞ്ഞില്ല.");
+      }
+    });
+
+    // Real-Time Firestore Listener (onSnapshot)
+    onSnapshot(
+      mechanicsCol,
+      (snapshot) => {
+        isFirestoreLoaded = true;
+        firestoreMechanics = snapshot.docs.map((docSnap) => {
+          const data = docSnap.data();
+          const createdAtMs =
+            data.createdAtMs ||
+            (data.createdAt && typeof data.createdAt.toMillis === "function"
+              ? data.createdAt.toMillis()
+              : Date.now());
+          return {
+            id: docSnap.id,
+            isDemo: false,
+            ...data,
+            createdAtMs,
+            workCount: Number(data.workCount || 0)
+          };
+        });
+
+        firestoreMechanics.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+        syncDotEl.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 live-pulse inline-block";
+        if (firestoreMechanics.length === 0) {
+          syncStatusEl.textContent = "Live Cloud Connected (Demo Preview — Admin 2233 വഴി നമ്പർ ചേർക്കുമ്പോൾ താനെ മാറും)";
+        } else {
+          syncStatusEl.textContent = "Live Cloud Sync Active (എല്ലാവർക്കും തൽക്ഷണം അപ്‌ഡേറ്റ് ആകും)";
+        }
+
+        renderList();
+      },
+      (error) => {
+        console.error("Firestore error:", error);
+        syncDotEl.className = "w-2.5 h-2.5 rounded-full bg-amber-400 inline-block";
+        syncStatusEl.textContent = "Database കണക്ഷൻ ശ്രദ്ധിക്കുക — Firestore Rules പരിശോധിക്കുക";
+        renderList();
+      }
+    );
+
+    // Main Render Function
+    function renderList() {
+      // Use real Firestore items whenever at least 1 exists; otherwise show clean Demo fallback cards
+      const sourceList = firestoreMechanics.length > 0 ? firestoreMechanics : DEMO_FALLBACK_MECHANICS;
+      const showingDemo = firestoreMechanics.length === 0;
+
+      const q = searchInput.value.trim().toLowerCase();
+      const includeExpired = isAdmin && showExpiredToggle.checked;
+
+      let filtered = sourceList
+        .map((item) => {
+          const latNum = item.lat !== undefined && item.lat !== null && item.lat !== "" ? Number(item.lat) : null;
+          const lngNum = item.lng !== undefined && item.lng !== null && item.lng !== "" ? Number(item.lng) : null;
+          const distanceKm =
+            userGps && latNum !== null && !Number.isNaN(latNum) && lngNum !== null && !Number.isNaN(lngNum)
+              ? calculateDistanceKm(userGps.lat, userGps.lng, latNum, lngNum)
+              : null;
+          return { ...item, latNum, lngNum, distanceKm };
+        })
+        .filter((item) => {
+          const expired = isExpired(item);
+          if (!includeExpired && expired) return false;
+
+          if (activeDistrictFilter) {
+            if (String(item.district || "").toLowerCase() !== activeDistrictFilter.toLowerCase()) {
+              return false;
+            }
+          }
+
+          if (activeServiceFilter) {
+            const srvText = `${item.service || ""} ${item.name || ""}`.toLowerCase();
+            if (!srvText.includes(activeServiceFilter)) return false;
+          }
+
+          if (!q) return true;
+          const hay = `${item.name || ""} ${item.phone || ""} ${item.district || ""} ${item.place || ""} ${item.service || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+      // Automatically sort Nearest Workshop First whenever customer GPS is available
+      if (sortNearest && userGps) {
+        filtered.sort((a, b) => {
+          if (a.distanceKm === null && b.distanceKm === null) return 0;
+          if (a.distanceKm === null) return 1;
+          if (b.distanceKm === null) return -1;
+          return a.distanceKm - b.distanceKm;
+        });
+      }
+
+      countLabelEl.textContent = showingDemo
+        ? `${filtered.length} Demo ലിസ്റ്റിംഗുകൾ`
+        : `${filtered.length} ലിസ്റ്റിംഗുകൾ`;
+
+      if (filtered.length === 0) {
+        mechanicsListEl.innerHTML = `
+          <div class="col-span-full text-center py-12 px-4 rounded-2xl bg-[#121a30] border border-dashed border-white/15 text-slate-400">
+            <p class="text-base font-bold text-slate-200 mb-1">തിരഞ്ഞ വിവരങ്ങൾക്ക് അനുയോജ്യമായ വർക്ക്‌ഷോപ്പ് ലഭ്യമല്ല</p>
+            <p class="text-xs">മറ്റൊരു ജില്ലയോ സർവീസോ തിരഞ്ഞെടുത്ത് നോക്കുക, അല്ലെങ്കിൽ Clear അമർത്തുക.</p>
+          </div>
+        `;
+        return;
+      }
+
+      mechanicsListEl.innerHTML = filtered
+        .map((item, index) => {
+          const expired = isExpired(item);
+          const daysLeft = Math.max(0, getDaysRemaining(item.createdAtMs));
+          const { telHref, waDigits, displayPhone } = formatPhoneNumbers(item.phone);
+
+          // Highlight the #1 nearest workshop when GPS is active
+          const isNearestTop = Boolean(userGps && sortNearest && index === 0 && item.distanceKm !== null);
+
+          // Google Maps Navigation / Search URL (Always works!)
+          const mapsUrl =
+            item.latNum !== null && item.lngNum !== null
+              ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${item.latNum},${item.lngNum}`)}`
+              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.place || ""}, ${item.district || ""}, Kerala`)}`;
+
+          // WhatsApp Emergency Message (includes Customer's live Google Maps pin if GPS is active!)
+          const customerPinText = userGps
+            ? `\nഎന്റെ ലൊക്കേഷൻ: https://maps.google.com/?q=${userGps.lat},${userGps.lng}`
+            : "";
+          const waText = `നമസ്കാരം ${item.name}, രാത്രി തുണ (Rathri Thuna) വഴിയാണ് ബന്ധപ്പെടുന്നത്. എന്റെ വാഹനത്തിന് അടിയന്തര സഹായം ആവശ്യമുണ്ട് (${item.place}).${customerPinText}`;
+          const waUrl = `https://wa.me/${encodeURIComponent(waDigits)}?text=${encodeURIComponent(waText)}`;
+
+          return `
+            <article class="workshop-card ${isNearestTop ? "nearest-highlight" : ""} rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                ${
+                  isNearestTop
+                    ? `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-slate-950 shadow">
+                        <span>⭐</span>
+                        <span>ഏറ്റവും അടുത്തുള്ളത് (${item.distanceKm} km അകലെ)</span>
+                      </div>`
+                    : ""
+                }
+
+                <div class="flex items-start justify-between gap-2.5">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">${escapeHtml(item.name)}</h3>
+                    ${item.isDemo ? `<span class="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/25">Demo Preview</span>` : ""}
+                  </div>
+
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                      expired
+                        ? "bg-red-500/20 text-red-400 border border-red-500/30"
+                        : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/25"
+                    }">
+                      ${expired ? "45d Expired" : `${daysLeft}d Free Left`}
+                    </span>
+                    ${
+                      item.distanceKm !== null && !isNearestTop
+                        ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                            📍 ${item.distanceKm} km അകലെ
+                          </span>`
+                        : ""
+                    }
+                  </div>
+                </div>
+
+                <div class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                  <div class="flex items-center gap-2">
+                    <span class="text-slate-400 w-20 shrink-0">ഫോൺ:</span>
+                    <span class="font-mono font-bold text-amber-300 text-sm">${escapeHtml(displayPhone)}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-slate-400 w-20 shrink-0">സ്ഥലം:</span>
+                    <span class="text-slate-100 font-semibold">${escapeHtml(item.place)} <span class="text-amber-400">(${escapeHtml(item.district)})</span></span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-slate-400 w-20 shrink-0">സർവീസ്:</span>
+                    <span class="text-slate-200">${escapeHtml(item.service)}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-slate-400 w-20 shrink-0">വർക്ക് കൗണ്ട്:</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/10 text-white font-bold text-xs">${item.workCount} Works</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thumb-Friendly Customer Action Buttons: Call, WhatsApp, Google Maps -->
+              <div class="pt-3 border-t border-white/10 space-y-2.5">
+                <div class="grid grid-cols-12 gap-2">
+                  <a href="tel:${escapeHtml(telHref)}" class="col-span-5 inline-flex items-center justify-center gap-1.5 py-3 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-md active:scale-95">
+                    <span>📞</span>
+                    <span>വിളിക്കുക</span>
+                  </a>
+                  <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="col-span-4 inline-flex items-center justify-center gap-1 py-3 px-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35 font-bold text-xs sm:text-sm transition active:scale-95">
+                    <span>💬</span>
+                    <span>WhatsApp</span>
+                  </a>
+                  <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="col-span-3 inline-flex items-center justify-center gap-1 py-3 px-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/35 font-bold text-xs sm:text-sm transition active:scale-95" title="Google Maps വഴി വഴി കാണുക">
+                    <span>🗺️</span>
+                    <span>Maps</span>
+                  </a>
+                </div>
+
+                ${
+                  isAdmin && !item.isDemo
+                    ? `
+                      <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/35 transition active:scale-95">
+                          ✏️ Edit
+                        </button>
+                        <button type="button" data-action="work" data-id="${escapeHtml(item.id)}" class="py-2 px-3 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-slate-100 border border-white/10 transition active:scale-95">
+                          +1 Work
+                        </button>
+                        ${
+                          expired
+                            ? `<button type="button" data-action="renew" data-id="${escapeHtml(item.id)}" class="py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition active:scale-95">
+                                Renew 45d
+                              </button>`
+                            : ""
+                        }
+                        <button type="button" data-action="remove" data-id="${escapeHtml(item.id)}" class="py-2 px-3 rounded-xl text-xs font-bold bg-red-500/90 hover:bg-red-500 text-white transition active:scale-95">
+                          Remove
+                        </button>
+                      </div>
+                    `
+                    : ""
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Copy Google Pay number
+    copyGpayBtn.addEventListener("click", () => {
+      const ta = document.createElement("textarea");
+      ta.value = "+91 73562 50424";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Google Pay നമ്പർ കോപ്പി ചെയ്തു: +91 73562 50424");
+      } catch {
+        showToast("+91 73562 50424");
+      }
+      document.body.removeChild(ta);
+    });
+
+    // Admin PIN Authentication (2233)
+    adminToggleBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        adminPanel.classList.toggle("hidden");
+        return;
+      }
+      pinInputField.value = "";
+      pinModal.classList.remove("hidden");
+      setTimeout(() => pinInputField.focus(), 60);
+    });
+
+    closePinModalBtn.addEventListener("click", () => {
+      pinModal.classList.add("hidden");
+    });
+
+    pinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInputField.value.trim() === ADMIN_PIN) {
+        isAdmin = true;
+        pinModal.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+        adminToggleBtn.textContent = "Admin Unlocked ✓";
+        adminToggleBtn.classList.add("border-amber-400/60", "text-amber-300");
+        showToast("അഡ്മിൻ മോഡ് ഓപ്പൺ ആയി!");
+        renderList();
+      } else {
+        showToast("തെറ്റായ PIN! വീണ്ടും ശ്രമിക്കുക.");
+        pinInputField.value = "";
+        pinInputField.focus();
+      }
+    });
+
+    lockAdminBtn.addEventListener("click", () => {
+      isAdmin = false;
+      adminPanel.classList.add("hidden");
+      adminToggleBtn.textContent = "Admin (PIN)";
+      adminToggleBtn.classList.remove("border-amber-400/60", "text-amber-300");
+      showToast("അഡ്മിൻ ലോക്ക് ചെയ്തു");
+      renderList();
+    });
+
+    // Optional One-Click Seed Sample Data to Firestore (Admin)
+    seedSampleFirestoreBtn.addEventListener("click", async () => {
+      if (!isAdmin) return;
+      seedSampleFirestoreBtn.disabled = true;
+      seedSampleFirestoreBtn.textContent = "Adding...";
+      try {
+        for (const item of DEMO_FALLBACK_MECHANICS) {
+          await addDoc(mechanicsCol, {
+            name: item.name.replace(" (Demo)", ""),
+            phone: item.phone,
+            district: item.district,
+            place: item.place,
+            service: item.service,
+            lat: item.lat,
+            lng: item.lng,
+            workCount: item.workCount,
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp(),
+            forceActive: false
+          });
+        }
+        showToast("സാമ്പിൾ ഡാറ്റ Firestore-ലേക്ക് ചേർത്തു!");
+      } catch (err) {
+        console.error(err);
+        showToast("ചേർക്കാൻ കഴിഞ്ഞില്ല — Firestore Rules പരിശോധിക്കുക.");
+      } finally {
+        seedSampleFirestoreBtn.disabled = false;
+        seedSampleFirestoreBtn.textContent = "+ Add Sample Data to Firestore";
+      }
+    });
+
+    // Add New Mechanic to Firestore
+    addMechanicForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return showToast("ആദ്യം Admin PIN നൽകുക");
+
+      const name = document.getElementById("mechName").value.trim();
+      const phone = document.getElementById("mechPhone").value.trim();
+      const district = document.getElementById("mechDistrict").value.trim();
+      const place = document.getElementById("mechPlace").value.trim();
+      const service = document.getElementById("mechService").value.trim();
+      const latRaw = document.getElementById("mechLat").value.trim();
+      const lngRaw = document.getElementById("mechLng").value.trim();
+      const lat = latRaw !== "" && !Number.isNaN(Number(latRaw)) ? Number(latRaw) : null;
+      const lng = lngRaw !== "" && !Number.isNaN(Number(lngRaw)) ? Number(lngRaw) : null;
+
+      if (!name || !phone || !district || !place || !service) return;
+
+      try {
+        await addDoc(mechanicsCol, {
+          name,
+          phone,
+          district,
+          place,
+          service,
+          lat,
+          lng,
+          workCount: 0,
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp(),
+          forceActive: false
+        });
+        addMechanicForm.reset();
+        showToast("പുതിയ മെക്കാനിക്കിനെ ചേർത്തു — എല്ലാവരുടെയും ഫോണിൽ ഉടൻ വരും!");
+      } catch (err) {
+        console.error(err);
+        showToast("സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല — Firestore Rules പരിശോധിക്കുക.");
+      }
+    });
+
+    // Edit Modal Controls
+    function openEditModal(item) {
+      document.getElementById("editDocId").value = item.id;
+      document.getElementById("editName").value = item.name || "";
+      document.getElementById("editPhone").value = item.phone || "";
+      document.getElementById("editDistrict").value = item.district || "";
+      document.getElementById("editPlace").value = item.place || "";
+      document.getElementById("editService").value = item.service || "";
+      document.getElementById("editMapUrl").value = "";
+      document.getElementById("editLat").value = item.lat ?? "";
+      document.getElementById("editLng").value = item.lng ?? "";
+      editModal.classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      editModal.classList.add("hidden");
+      editMechanicForm.reset();
+    }
+
+    closeEditModalBtn.addEventListener("click", closeEditModal);
+    cancelEditBtn.addEventListener("click", closeEditModal);
+
+    editMechanicForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return showToast("ആദ്യം Admin PIN നൽകുക");
+
+      const id = document.getElementById("editDocId").value;
+      const name = document.getElementById("editName").value.trim();
+      const phone = document.getElementById("editPhone").value.trim();
+      const district = document.getElementById("editDistrict").value.trim();
+      const place = document.getElementById("editPlace").value.trim();
+      const service = document.getElementById("editService").value.trim();
+      const latRaw = document.getElementById("editLat").value.trim();
+      const lngRaw = document.getElementById("editLng").value.trim();
+      const lat = latRaw !== "" && !Number.isNaN(Number(latRaw)) ? Number(latRaw) : null;
+      const lng = lngRaw !== "" && !Number.isNaN(Number(lngRaw)) ? Number(lngRaw) : null;
+
+      if (!id || !name || !phone || !district || !place || !service) return;
+
+      try {
+        await updateDoc(doc(db, "mechanics", id), {
+          name,
+          phone,
+          district,
+          place,
+          service,
+          lat,
+          lng
+        });
+        closeEditModal();
+        showToast("വിവരങ്ങൾ Firestore-ൽ അപ്‌ഡേറ്റ് ചെയ്തു!");
+      } catch (err) {
+        console.error(err);
+        showToast("അപ്‌ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല.");
+      }
+    });
+
+    // Admin Card Actions: Edit, +1 Work, Renew 45d, Remove
+    mechanicsListEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn || !isAdmin) return;
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "edit") {
+        const target = firestoreMechanics.find((m) => m.id === id);
+        if (target) openEditModal(target);
+        return;
+      }
+
+      try {
+        if (action === "work") {
+          await updateDoc(doc(db, "mechanics", id), { workCount: increment(1) });
+          showToast("വർക്ക് കൗണ്ട് +1 കൂട്ടി");
+        } else if (action === "renew") {
+          await updateDoc(doc(db, "mechanics", id), { createdAtMs: Date.now(), forceActive: false });
+          showToast("45 ദിവസത്തേക്ക് കൂടി പുതുക്കി");
+        } else if (action === "remove") {
+          pendingDeleteId = id;
+          confirmModal.classList.remove("hidden");
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("അപ്‌ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല.");
+      }
+    });
+
+    cancelConfirmBtn.addEventListener("click", () => {
+      pendingDeleteId = null;
+      confirmModal.classList.add("hidden");
+    });
+
+    proceedConfirmBtn.addEventListener("click", async () => {
+      if (!pendingDeleteId) return;
+      const id = pendingDeleteId;
+      pendingDeleteId = null;
+      confirmModal.classList.add("hidden");
+
+      try {
+        await deleteDoc(doc(db, "mechanics", id));
+        showToast("ലിസ്റ്റിംഗ് ഒഴിവാക്കി — എല്ലാവരുടെയും സൈറ്റിൽ നിന്നും മാറി!");
+      } catch (err) {
+        console.error(err);
+        showToast("ഒഴിവാക്കാൻ കഴിഞ്ഞില്ല.");
+      }
+    });
+
+    // Search & Pill Filter Handlers
+    searchInput.addEventListener("input", renderList);
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      activeDistrictFilter = "";
+      activeServiceFilter = "";
+      updateDistrictPills("");
+      updateServicePills("");
+      renderList();
+    });
+
+    showExpiredToggle.addEventListener("change", renderList);
+
+    function updateDistrictPills(selected) {
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        const active = btn.dataset.district === selected;
+        btn.className = active
+          ? "chip-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-slate-950 transition shrink-0"
+          : "chip-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0";
+      });
+    }
+
+    function updateServicePills(selected) {
+      document.querySelectorAll(".srv-btn").forEach((btn) => {
+        const active = btn.dataset.service === selected;
+        btn.className = active
+          ? "srv-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950 transition shrink-0"
+          : "srv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0";
+      });
+    }
+
+    document.getElementById("districtChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      activeDistrictFilter = btn.dataset.district;
+      updateDistrictPills(activeDistrictFilter);
+      renderList();
+    });
+
+    document.getElementById("serviceChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".srv-btn");
+      if (!btn) return;
+      activeServiceFilter = btn.dataset.service;
+      updateServicePills(activeServiceFilter);
+      renderList();
+    });
+
+    // Initial render & automatic non-blocking GPS check on page load
+    renderList();
+    detectCustomerGps(true);
+  </script>
+</body>
+</html>
